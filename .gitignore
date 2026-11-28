@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/
+checkpoints/
+results/
+frontend/node_modules/
+frontend/dist/

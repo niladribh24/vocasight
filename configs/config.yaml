@@ -1,0 +1,93 @@
+# VocaSight configuration. All paths are relative to the vocasight/ folder.
+
+paths:
+  miracl_raw: ../dataset/dataset        # MIRACL-VC1 as downloaded: <speaker>/phrases/<item>/<rep>/color_XXX.jpg
+  processed: data/processed             # .npy clips + CSV index files
+  checkpoints: checkpoints
+  results: results
+
+# ---------------- Vocabulary ----------------
+# MIRACL-VC1 phrase classes, in folder order 01..10 (Stage A).
+miracl_phrases:
+  - Stop navigation
+  - Excuse me
+  - I am sorry
+  - Thank you
+  - Good bye
+  - I love this game
+  - Nice to meet you
+  - You are welcome
+  - How are you
+  - Have a good time
+
+# Our own assistive phrases (Stage B fine-tune, record.py, live demo).
+own_phrases:
+  - I need water
+  - Call for help
+  - I'm in pain
+  - "Yes"            # quoted so YAML does not turn it into a boolean
+  - "No"
+  - Thank you
+  - I need the bathroom
+  - Call someone
+  - I'm cold
+  - Stop
+
+# High-priority phrases: trigger the emergency banner + alarm.
+emergency_phrases:
+  - Call for help
+  - Call someone
+  - I'm in pain
+
+# ---------------- Preprocessing ----------------
+preprocess:
+  crop_size: 88            # output mouth crop is crop_size x crop_size, grayscale
+  padding: 0.6             # extra margin around the lip box (0.6 = 60% of lip width)
+  num_frames: 24           # T: every clip is resampled to this many frames
+  max_fail_ratio: 0.5      # skip a clip if more than this fraction of frames have no face
+
+# ---------------- Splits ----------------
+split:
+  seed: 42
+  n_test_speakers: 3       # unseen speakers for the final test
+  n_val_speakers: 2        # speakers for early stopping
+  seen_holdout_reps: [9, 10]  # reps of TRAIN speakers held out for the "seen speaker" test
+
+# ---------------- Model ----------------
+model:
+  hidden_size: 256
+  num_layers: 2
+  dropout: 0.4
+  pretrained: true         # ImageNet weights for the ResNet-18 front-end
+
+# ---------------- Training ----------------
+train:
+  batch_size: 8
+  epochs: 25
+  lr: 0.0003
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  patience: 6              # early stopping: epochs without val-accuracy improvement
+  num_workers: 0           # 0 is safest on Windows
+
+finetune:
+  epochs: 20
+  lr: 0.0001
+  freeze_cnn_epochs: 3     # keep the CNN frozen for the first few epochs
+  patience: 6
+  val_fraction: 0.2        # used when there are too few own speakers for a speaker split
+
+# ---------------- Recording ----------------
+record:
+  seconds: 2.0
+  camera_index: 0
+
+# ---------------- Live inference ----------------
+inference:
+  confidence_threshold: 0.6
+  min_frames: 8            # push-to-talk clips shorter than this are rejected
+  trim_still_frames: true  # push-to-talk: cut the still mouth before/after the phrase
+  sliding_window_frames: 24   # ~1.6 s at 15 fps
+  sliding_stride_frames: 8    # predict every 8 new frames in sliding mode
+  speak_cooldown_s: 3.0       # sliding mode: do not repeat the same phrase within this time
+  tts_rate: 160

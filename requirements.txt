@@ -1,0 +1,16 @@
+# Python 3.10-3.12 (MediaPipe does not support 3.13 yet). Tested with 3.11 on Windows, CPU only.
+# For a CPU-only PyTorch (smaller download) install torch first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+torchvision>=0.16
+opencv-python>=4.8
+mediapipe==0.10.21        # newer releases dropped the mp.solutions.face_mesh API we use
+numpy<2
+pandas>=2.0
+pyyaml>=6.0
+tqdm>=4.65
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pyttsx3>=2.90
+matplotlib>=3.7
+scikit-learn>=1.3
