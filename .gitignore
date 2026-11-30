@@ -1,7 +1,35 @@
-.venv/
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data, models, outputs (shared via Drive, never git)
 data/
-checkpoints/
+models/
 results/
-frontend/node_modules/
-frontend/dist/
+*.mp4
+*.pth
+*.pt
+
+# Third-party clones (keep the folder)
+third_party/*/
+!third_party/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
