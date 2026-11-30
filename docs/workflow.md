@@ -8,6 +8,8 @@
 | **B** | `eval/` | `feat/eval` |
 | **C** | `frontend/` | `feat/frontend` |
 
+The only long-lived team branches are these four: `feat/engine`, `feat/backend`, `feat/eval`, `feat/frontend`.
+
 `docs/api.md` is shared: change it only after telling everyone.
 
 ## Phase 0 — agree on the API
@@ -36,10 +38,14 @@ After `transcribe()` is merged, B runs `python eval/wer.py` for the **raw WER** 
 Full end-to-end test together: webcam → backend → corrected text → speech, plus Listen.
 
 ## Phase 3 — experiments
-- `exp/finetune` — fine-tune Auto-AVSR on our clips.
-- `exp/auto-start` — detect speech start/stop automatically instead of a button.
-- `exp/approach3` — frozen Auto-AVSR front end + our BiLSTM + self-attention + CTC head, trained on GRID + our clips.
-- `feat/polish` — UI, error handling, demo prep.
+Experiment branches are **created later, from `main`, when the work actually starts** (e.g. `exp/<name>`).
+They don't exist yet. Planned ideas:
+- Fine-tune Auto-AVSR on our clips.
+- Detect speech start/stop automatically instead of a button.
+- Approach 3: frozen Auto-AVSR front end + our BiLSTM + self-attention + CTC head, trained on GRID + our clips.
+- Polish: UI, error handling, demo prep.
+
+The old prototype is kept at tag `v1-prototype` (and in `legacy/`).
 
 ## Rules
 1. `main` must always run (mock backend + frontend build).

@@ -62,4 +62,16 @@ python eval/record.py --speaker <name>
 python eval/wer.py [--corrected]
 ```
 
-See [`docs/workflow.md`](docs/workflow.md) for branches, phases and rules.
+## Branches
+
+| Branch | Owner | For |
+|--------|-------|-----|
+| `feat/engine` | A | `engine/` (Auto-AVSR) |
+| `feat/backend` | A | `backend/` (real endpoint) |
+| `feat/eval` | B | `eval/` |
+| `feat/frontend` | C | `frontend/` |
+
+Experiment branches (`exp/...`) are created later from `main` when needed.
+The old prototype is kept at tag `v1-prototype`.
+
+See [`docs/workflow.md`](docs/workflow.md) for phases and rules.
