@@ -1,0 +1,6 @@
+# Backend API (mock + real). The real endpoint also needs engine/ deps (see engine/README.md)
+# and ffmpeg on PATH.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+-r ../eval/requirements.txt
